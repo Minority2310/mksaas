@@ -1,0 +1,55 @@
+{
+  "name": "mksaas-content-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:content": "pnpm run docs:sync && pnpm run content:sync",
+    "dev": "pnpm run prepare:content && next dev",
+    "build": "pnpm run prepare:content && next build --webpack",
+    "start": "next start",
+    "lint": "pnpm run prepare:content && eslint .",
+    "typecheck": "pnpm run prepare:content && tsc --noEmit",
+    "docs:sync": "node scripts/docs-sync.mjs",
+    "content:sync": "node scripts/content-sync.mjs",
+    "preview": "pnpm run prepare:content && next build --webpack && opennextjs-cloudflare build --skipBuild && opennextjs-cloudflare preview",
+    "deploy": "pnpm run prepare:content && next build --webpack && opennextjs-cloudflare build --skipBuild && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "latest",
+    "clsx": "latest",
+    "fumadocs-core": "latest",
+    "fumadocs-mdx": "latest",
+    "fumadocs-ui": "latest",
+    "gray-matter": "latest",
+    "lucide-react": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-markdown": "latest",
+    "reading-time": "latest",
+    "rehype-autolink-headings": "latest",
+    "rehype-slug": "latest",
+    "remark-gfm": "latest",
+    "tailwind-merge": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "@types/mdx": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "latest",
+    "tailwindcss": "latest",
+    "tsx": "latest",
+    "typescript": "latest",
+    "wrangler": "latest"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "从零搭建面向内容的产品首页",
+    "description": "用 Next.js、Fumadocs 和 Cloudflare Workers 组合出首页、博客和知识库的一条稳定路径。",
+    "date": "2026-03-13",
+    "tags": [
+      "Next.js",
+      "Cloudflare",
+      "内容站"
+    ],
+    "draft": false,
+    "slug": "launching-weekend-site",
+    "body": "我们把目标压缩成三件事：让首页清晰传达产品价值、让博客承接持续输出、让知识库可以被搜索与复制。\n\n这个组合的好处不是“炫”，而是稳定：\n\n- 首页负责转化和导流。\n- 博客负责沉淀案例和更新日志。\n- 知识库负责把问题讲清楚，降低支持成本。\n\n在工程实现上，我们保持一套仓库、一套设计语言和一套部署链路：\n\n1. `Next.js App Router` 负责页面和路由。\n2. `Fumadocs` 负责文档结构、目录和搜索体验。\n3. `Cloudflare Workers` 负责部署和边缘访问。\n\n如果团队暂时不想碰数据库和后台，这种内容站结构已经足够支撑产品冷启动。",
+    "rawPath": "/blog/launching-weekend-site.md",
+    "readingTime": "1 min read"
+  },
+  {
+    "title": "Copy Page 与原始 Markdown 链接如何协同",
+    "description": "复制按钮和 .md 直链应该共享同一份规范化内容，避免页面与原文漂移。",
+    "date": "2026-03-12",
+    "tags": [
+      "Markdown",
+      "UX",
+      "Docs"
+    ],
+    "draft": false,
+    "slug": "copy-page-and-raw-markdown",
+    "body": "支持 `Copy Page` 时，最容易踩的坑是从页面 DOM 反推 Markdown。\n\n这样做的问题很多：\n\n- 标题和正文可能被组件拆开。\n- 代码块、链接和表格容易丢格式。\n- 页面样式改动后，复制结果也会悄悄变化。\n\n更稳的做法，是把“页面对外公开的 Markdown”视为一等公民：\n\n1. 内容源仍然写在 `content/` 目录。\n2. 构建阶段把每篇内容导出到 `public/**/*.md`。\n3. 页面上的 `Copy Page` 按钮只请求对应 `.md` 链接。\n\n这样就能得到两个很重要的结果：\n\n- 浏览器访问 `/docs/codebase.md` 时能拿到纯 Markdown。\n- 点击复制按钮时，得到的文本和该链接完全一致。\n\n这套规则看起来简单，但会让后续搜索、分享、AI 消费和自动化工具接入都更顺手。",
+    "rawPath": "/blog/copy-page-and-raw-markdown.md",
+    "readingTime": "2 min read"
+  }
+]
